@@ -411,7 +411,7 @@ class YamahaSerialComponent : public PollingComponent, public uart::UARTDevice {
   static constexpr size_t MAX_EXTENDED_DATA_LEN = 256;
   static constexpr size_t BUFFER_MAX_LEN = MAX_EXTENDED_DATA_LEN + 12;  // DC2 has the longest header.
   static constexpr size_t MAX_RAW_INPUT_LEN = 320;
-  static constexpr uint32_t FRAME_READ_TIMEOUT_MS = 550;
+  static constexpr uint32_t FRAME_READ_TIMEOUT_MS = 3000;
   // After a long standby the receiver may answer the first power-on with a bare 0x00 (its
   // RS-232 waking) and drop the command. Retry this long after that byte, not the full timeout.
   static constexpr uint32_t WAKE_RETRY_MS = 500;
