@@ -183,9 +183,7 @@ void YamahaSerialComponent::queue_poll_commands_() {
   }
   this->queue_simple_command_(FrameType::STX, "20000", "poll_report_enable");
   this->queue_simple_command_(FrameType::STX, "22001", "poll_main_volume_text");
-  this->queue_simple_command_(FrameType::STX, "22003", "poll_input_name_text");
   if (this->profile_caps_.supports_zone2) {
-    this->queue_simple_command_(FrameType::STX, "22004", "poll_zone2_input_name_text");
     this->queue_simple_command_(FrameType::STX, "22002", "poll_zone2_volume_text");
   }
   this->queue_extended_poll_commands_();
